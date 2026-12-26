@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Search - SSR Demo App{% endblock %}
+{% block content %}
+<h1>Catalog Search</h1>
+<form method="get" action="/search">
+  <label for="q">Search Query</label>
+  <input id="q" name="q" type="search" value="{{ query }}">
+  <button type="submit">Search</button>
+</form>
+<ul>
+  {% for item in results %}
+  <li>{{ item.name }} ({{ item.category }})</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,99 @@
+{
+  "pageErrors": [],
+  "redirectedToChallenge": true,
+  "semantics": {
+    "hasLangEn": true,
+    "hasMainRole": true,
+    "hasAriaLabelledBy": true,
+    "h1Text": "Quick Verification",
+    "ariaLive": "polite",
+    "formAriaLabel": "Accessibility-friendly verification",
+    "checkboxRequired": true,
+    "labelText": "I am a human visitor and wish to proceed",
+    "buttonText": "Continue"
+  },
+  "axNodes": [
+    {
+      "role": "RootWebArea",
+      "name": "Security Verification"
+    },
+    {
+      "role": "main",
+      "name": "Quick Verification"
+    },
+    {
+      "role": "heading",
+      "name": "Quick Verification"
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": "Accessibility-friendly verification"
+    },
+    {
+      "role": "StaticText",
+      "name": "Quick Verification"
+    },
+    {
+      "role": "StaticText",
+      "name": "Please complete this quick accessibility-friendly verification step to continue."
+    },
+    {
+      "role": "button",
+      "name": "Continue"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Quick Verification"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Please complete this quick accessibility-friendly verification step to continue."
+    },
+    {
+      "role": "checkbox",
+      "name": "I am a human visitor and wish to proceed"
+    },
+    {
+      "role": "StaticText",
+      "name": "Continue"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Continue"
+    }
+  ],
+  "focusOrder": {
+    "focus1": {
+      "tag": "INPUT",
+      "id": "human_confirm",
+      "outlineStyle": "auto"
+    },
+    "focus2": {
+      "tag": "BUTTON",
+      "type": "submit",
+      "outlineStyle": "auto"
+    },
+    "focusBack": "human_confirm"
+  },
+  "stayedOnChallengeWhenUnchecked": true,
+  "isChecked": true,
+  "restoredToLogin": true,
+  "zoomResults": [
+    {
+      "name": "mobile_320",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "noHorizontalOverflow": true
+    },
+    {
+      "name": "desktop_1280_zoom_200",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "noHorizontalOverflow": true
+    }
+  ]
+}

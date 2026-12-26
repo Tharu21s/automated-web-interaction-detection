@@ -1,0 +1,1465 @@
+{
+  "classification_summary": {
+    "per_category": {
+      "tier1_httpx_single": {
+        "ground_truth": "bot",
+        "n": 15,
+        "ALLOW": 0,
+        "VERIFY": 15,
+        "BLOCK": 0,
+        "allow_rate": 0.0,
+        "verify_rate": 1.0,
+        "block_rate": 0.0,
+        "block_rate_wilson_95ci": [
+          0.0,
+          0.2039
+        ],
+        "verify_rate_wilson_95ci": [
+          0.7961,
+          1.0
+        ],
+        "status_distribution": {
+          "302": 15
+        },
+        "latency": {
+          "n": 15,
+          "p50_ms": 7.217,
+          "p95_ms": 27.256,
+          "p99_ms": 27.256,
+          "mean_ms": 13.41
+        },
+        "strict_bot_detection_rate_block_only": 0.0,
+        "challenge_escalation_rate_verify": 1.0,
+        "fnr_strict_block_only": 1.0,
+        "fnr_allowing_through_allow_only": 0.0
+      },
+      "tier1_httpx_burst": {
+        "ground_truth": "bot",
+        "n": 15,
+        "ALLOW": 0,
+        "VERIFY": 0,
+        "BLOCK": 15,
+        "allow_rate": 0.0,
+        "verify_rate": 0.0,
+        "block_rate": 1.0,
+        "block_rate_wilson_95ci": [
+          0.7961,
+          1.0
+        ],
+        "verify_rate_wilson_95ci": [
+          0.0,
+          0.2039
+        ],
+        "status_distribution": {
+          "302": 30,
+          "403": 45
+        },
+        "latency": {
+          "n": 15,
+          "p50_ms": 5.474,
+          "p95_ms": 9.472,
+          "p99_ms": 9.472,
+          "mean_ms": 5.598
+        },
+        "strict_bot_detection_rate_block_only": 1.0,
+        "challenge_escalation_rate_verify": 0.0,
+        "fnr_strict_block_only": 0.0,
+        "fnr_allowing_through_allow_only": 0.0
+      },
+      "tier2_playwright_standard": {
+        "ground_truth": "bot",
+        "n": 20,
+        "ALLOW": 0,
+        "VERIFY": 20,
+        "BLOCK": 0,
+        "allow_rate": 0.0,
+        "verify_rate": 1.0,
+        "block_rate": 0.0,
+        "block_rate_wilson_95ci": [
+          0.0,
+          0.1611
+        ],
+        "verify_rate_wilson_95ci": [
+          0.8389,
+          1.0
+        ],
+        "status_distribution": {
+          "200": 20,
+          "302": 20
+        },
+        "latency": {
+          "n": 20,
+          "p50_ms": 41.5,
+          "p95_ms": 88.0,
+          "p99_ms": 88.0,
+          "mean_ms": 54.75
+        },
+        "strict_bot_detection_rate_block_only": 0.0,
+        "challenge_escalation_rate_verify": 1.0,
+        "fnr_strict_block_only": 1.0,
+        "fnr_allowing_through_allow_only": 0.0
+      },
+      "tier3_stealth_login": {
+        "ground_truth": "bot",
+        "n": 10,
+        "ALLOW": 10,
+        "VERIFY": 0,
+        "BLOCK": 0,
+        "allow_rate": 1.0,
+        "verify_rate": 0.0,
+        "block_rate": 0.0,
+        "block_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "verify_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "status_distribution": {
+          "200": 20
+        },
+        "latency": {
+          "n": 10,
+          "p50_ms": 695.5,
+          "p95_ms": 730.0,
+          "p99_ms": 730.0,
+          "mean_ms": 708.9
+        },
+        "strict_bot_detection_rate_block_only": 0.0,
+        "challenge_escalation_rate_verify": 0.0,
+        "fnr_strict_block_only": 1.0,
+        "fnr_allowing_through_allow_only": 1.0
+      },
+      "tier3_stealth_burst": {
+        "ground_truth": "bot",
+        "n": 10,
+        "ALLOW": 0,
+        "VERIFY": 10,
+        "BLOCK": 0,
+        "allow_rate": 0.0,
+        "verify_rate": 1.0,
+        "block_rate": 0.0,
+        "block_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "verify_rate_wilson_95ci": [
+          0.7225,
+          1.0
+        ],
+        "status_distribution": {
+          "200": 50,
+          "302": 30
+        },
+        "latency": {
+          "n": 10,
+          "p50_ms": 186.0,
+          "p95_ms": 218.0,
+          "p99_ms": 218.0,
+          "mean_ms": 188.7
+        },
+        "strict_bot_detection_rate_block_only": 0.0,
+        "challenge_escalation_rate_verify": 1.0,
+        "fnr_strict_block_only": 1.0,
+        "fnr_allowing_through_allow_only": 0.0
+      },
+      "legit_mouse_keyboard": {
+        "ground_truth": "legit",
+        "n": 10,
+        "ALLOW": 10,
+        "VERIFY": 0,
+        "BLOCK": 0,
+        "allow_rate": 1.0,
+        "verify_rate": 0.0,
+        "block_rate": 0.0,
+        "block_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "verify_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "status_distribution": {
+          "200": 20
+        },
+        "latency": {
+          "n": 10,
+          "p50_ms": 1847.5,
+          "p95_ms": 1874.0,
+          "p99_ms": 1874.0,
+          "mean_ms": 1847.8
+        },
+        "fpr_strict_block_only": 0.0,
+        "false_verify_rate": 0.0
+      },
+      "legit_keyboard_only": {
+        "ground_truth": "legit",
+        "n": 10,
+        "ALLOW": 10,
+        "VERIFY": 0,
+        "BLOCK": 0,
+        "allow_rate": 1.0,
+        "verify_rate": 0.0,
+        "block_rate": 0.0,
+        "block_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "verify_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "status_distribution": {
+          "200": 20
+        },
+        "latency": {
+          "n": 10,
+          "p50_ms": 1941.5,
+          "p95_ms": 2008.0,
+          "p99_ms": 2008.0,
+          "mean_ms": 1951.7
+        },
+        "fpr_strict_block_only": 0.0,
+        "false_verify_rate": 0.0
+      },
+      "legit_non_pointer_scroll": {
+        "ground_truth": "legit",
+        "n": 10,
+        "ALLOW": 10,
+        "VERIFY": 0,
+        "BLOCK": 0,
+        "allow_rate": 1.0,
+        "verify_rate": 0.0,
+        "block_rate": 0.0,
+        "block_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "verify_rate_wilson_95ci": [
+          0.0,
+          0.2775
+        ],
+        "status_distribution": {
+          "200": 20
+        },
+        "latency": {
+          "n": 10,
+          "p50_ms": 1203.0,
+          "p95_ms": 1225.0,
+          "p99_ms": 1225.0,
+          "mean_ms": 1208.7
+        },
+        "fpr_strict_block_only": 0.0,
+        "false_verify_rate": 0.0
+      }
+    },
+    "overall": {
+      "n_bot": 70,
+      "n_legit": 30,
+      "strict_block_only": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 55,
+        "tn": 30,
+        "precision": 1.0,
+        "recall": 0.2143,
+        "f1": 0.3529
+      },
+      "mitigation_verify_or_block_reported_separately": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 10,
+        "tn": 30,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231
+      }
+    }
+  },
+  "concurrency_sweep": [
+    {
+      "concurrency": 1,
+      "total_requests": 100,
+      "direct_origin": {
+        "n": 100,
+        "p50_ms": 4.563,
+        "p95_ms": 5.667,
+        "p99_ms": 6.128,
+        "mean_ms": 4.573,
+        "concurrency": 1,
+        "throughput_rps": 217.33,
+        "errors": 0,
+        "status_counts": {
+          "200": 100
+        }
+      },
+      "nginx_pdp_pep": {
+        "n": 100,
+        "p50_ms": 4.647,
+        "p95_ms": 5.918,
+        "p99_ms": 6.39,
+        "mean_ms": 4.696,
+        "concurrency": 1,
+        "throughput_rps": 211.75,
+        "errors": 0,
+        "status_counts": {
+          "200": 100
+        }
+      }
+    },
+    {
+      "concurrency": 10,
+      "total_requests": 200,
+      "direct_origin": {
+        "n": 200,
+        "p50_ms": 18.991,
+        "p95_ms": 26.894,
+        "p99_ms": 28.517,
+        "mean_ms": 20.079,
+        "concurrency": 10,
+        "throughput_rps": 462.75,
+        "errors": 0,
+        "status_counts": {
+          "200": 200
+        }
+      },
+      "nginx_pdp_pep": {
+        "n": 200,
+        "p50_ms": 23.445,
+        "p95_ms": 61.563,
+        "p99_ms": 74.981,
+        "mean_ms": 28.008,
+        "concurrency": 10,
+        "throughput_rps": 344.07,
+        "errors": 0,
+        "status_counts": {
+          "200": 200
+        }
+      }
+    },
+    {
+      "concurrency": 50,
+      "total_requests": 300,
+      "direct_origin": {
+        "n": 300,
+        "p50_ms": 108.718,
+        "p95_ms": 122.016,
+        "p99_ms": 127.534,
+        "mean_ms": 108.333,
+        "concurrency": 50,
+        "throughput_rps": 422.51,
+        "errors": 0,
+        "status_counts": {
+          "200": 300
+        }
+      },
+      "nginx_pdp_pep": {
+        "n": 300,
+        "p50_ms": 93.352,
+        "p95_ms": 404.779,
+        "p99_ms": 570.74,
+        "mean_ms": 141.76,
+        "concurrency": 50,
+        "throughput_rps": 322.55,
+        "errors": 0,
+        "status_counts": {
+          "200": 300
+        }
+      }
+    }
+  ],
+  "raw_session_records": [
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 12.588399999913236
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 27.256299999862676
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 22.746700000425335
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 28.60210000017105
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 6.7412999997031875
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 7.216599999992468
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 6.9241999999576365
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 6.053899999642454
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 5.896699999539123
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 6.146499999886146
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 22.8821999999127
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 6.126100000074075
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 5.648100000144041
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 21.671100000276056
+    },
+    {
+      "category": "tier1_httpx_single",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302
+      ],
+      "latency_ms": 14.654000000518863
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 4.020020000280056
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 7.685859999946842
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 3.6811199999647215
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 4.061999999794352
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 5.709480000223266
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 3.3755599997675745
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 3.236960000140243
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 3.3685199998217286
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 6.859799999801908
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 9.471539999867673
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 5.474360000152956
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 9.749960000044666
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 5.497680000189575
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 4.1146999998090905
+    },
+    {
+      "category": "tier1_httpx_burst",
+      "ground_truth": "bot",
+      "decision": "BLOCK",
+      "statuses": [
+        302,
+        302,
+        403,
+        403,
+        403
+      ],
+      "latency_ms": 7.659960000091814
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 71
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 218
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 41
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 88
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 49
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 41
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 54
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 51
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 61
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 52
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 56
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 33
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 34
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 33
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 32
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 42
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 33
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 31
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 38
+    },
+    {
+      "category": "tier2_playwright_standard",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        302,
+        200
+      ],
+      "latency_ms": 37
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 808
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 704
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 689
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 704
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 694
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 688
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 682
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 697
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 693
+    },
+    {
+      "category": "tier3_stealth_login",
+      "ground_truth": "bot",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 730
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 192
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 169
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 187
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 159
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 155
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 172
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 193
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 218
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 185
+    },
+    {
+      "category": "tier3_stealth_burst",
+      "ground_truth": "bot",
+      "decision": "VERIFY",
+      "statuses": [
+        200,
+        200,
+        302,
+        200,
+        302,
+        200,
+        302,
+        200
+      ],
+      "latency_ms": 257
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1922
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1831
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1836
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1846
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1849
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1874
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1849
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1810
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1858
+    },
+    {
+      "category": "legit_mouse_keyboard",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1803
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1914
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1903
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1912
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1933
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 2056
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 2008
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1957
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1945
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1938
+    },
+    {
+      "category": "legit_keyboard_only",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1951
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1221
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1202
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1204
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1214
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1198
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1233
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1199
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1225
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1196
+    },
+    {
+      "category": "legit_non_pointer_scroll",
+      "ground_truth": "legit",
+      "decision": "ALLOW",
+      "statuses": [
+        200,
+        200
+      ],
+      "latency_ms": 1195
+    }
+  ]
+}

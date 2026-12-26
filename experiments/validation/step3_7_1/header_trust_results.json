@@ -1,0 +1,10 @@
+{
+  "pdp_healthy": {
+    "get_login_with_spoofed_post_header": 200,
+    "post_login_with_spoofed_get_header": 200
+  },
+  "pdp_stopped_spoof_resistance": {
+    "get_login_spoofed_post_still_fails_open": 200,
+    "post_login_spoofed_get_still_fails_closed_503": 503
+  }
+}

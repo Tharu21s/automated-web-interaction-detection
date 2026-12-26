@@ -1,0 +1,164 @@
+{
+  "functional_lifecycle": {
+    "1_legit_allow": {
+      "status": 200,
+      "passed": true
+    },
+    "2_3_verify_and_challenge_load": {
+      "verify_status": 302,
+      "location": "/_mw/challenge?next=/login&reason=verify",
+      "challenge_status": 200,
+      "has_csrf": true,
+      "passed": true
+    },
+    "5_6_7_rotation_and_discount": {
+      "submit_status": 303,
+      "redirect_location": "/login",
+      "rotated": true,
+      "subsequent_status": 200,
+      "old_cookie_rejected_to_verify": true,
+      "passed": true
+    },
+    "9_failed_challenge_not_verified": {
+      "fail_status": 400,
+      "subsequent_status": 302,
+      "passed": true
+    },
+    "10_replay_after_rotation": {
+      "first_status": 303,
+      "replay_status": 401,
+      "passed": true
+    }
+  },
+  "security_checks": {
+    "missing_origin_referer": {
+      "status": 403,
+      "passed": true
+    },
+    "mismatched_origin": {
+      "status": 403,
+      "passed": true
+    },
+    "referer_validation": {
+      "valid_referer_status": 303,
+      "invalid_referer_status": 403,
+      "passed": true
+    },
+    "cross_session_csrf": {
+      "status": 403,
+      "passed": true
+    },
+    "tampered_session_cookie": {
+      "status": 401,
+      "passed": true
+    },
+    "open_redirect_and_crlf": {
+      "cases": [
+        {
+          "payload": "'https://evil.example'",
+          "status": 303,
+          "location": "/",
+          "safe": true
+        },
+        {
+          "payload": "'//evil.example/phish'",
+          "status": 303,
+          "location": "/",
+          "safe": true
+        },
+        {
+          "payload": "'/\\\\evil.example'",
+          "status": 303,
+          "location": "/",
+          "safe": true
+        },
+        {
+          "payload": "'/login\\r\\nSet-Cookie: evil=1'",
+          "status": 303,
+          "location": "/",
+          "safe": true
+        },
+        {
+          "payload": "'/login\\nX-Injected: 1'",
+          "status": 303,
+          "location": "/",
+          "safe": true
+        },
+        {
+          "payload": "'/\\t/evil.example'",
+          "status": 303,
+          "location": "/",
+          "safe": true
+        }
+      ],
+      "passed": true
+    },
+    "cookie_attributes": {
+      "set_cookie": "_mw_sid=QmNWWlZFa3NRelNudmk5TDIzREdHQQ.MTc5NzE4MzMzMA.QdH2UOGvBkt00dr1L3KCHLtiHgls8-0RLsmEH9KgRRA; HttpOnly; SameSite=Lax; Path=/",
+      "has_httponly": true,
+      "has_samesite_lax": true,
+      "has_path_root": true,
+      "passed": true
+    },
+    "concurrent_same_session_verify": {
+      "outcomes": [
+        {
+          "status": 303,
+          "rotated": true
+        },
+        {
+          "status": 401,
+          "rotated": false
+        },
+        {
+          "status": 401,
+          "rotated": false
+        },
+        {
+          "status": 401,
+          "rotated": false
+        },
+        {
+          "status": 401,
+          "rotated": false
+        },
+        {
+          "status": 401,
+          "rotated": false
+        }
+      ],
+      "success_count": 1,
+      "single_winner_enforced": true
+    }
+  },
+  "performance": {
+    "get_challenge": {
+      "n": 30,
+      "p50_ms": 3.05,
+      "p95_ms": 8.31,
+      "p99_ms": 11.96,
+      "mean_ms": 3.74
+    },
+    "post_verify_and_rotate": {
+      "n": 30,
+      "p50_ms": 45.91,
+      "p95_ms": 52.57,
+      "p99_ms": 54.7,
+      "mean_ms": 46.92
+    },
+    "subsequent_verified_get": {
+      "n": 30,
+      "p50_ms": 4.41,
+      "p95_ms": 5.39,
+      "p99_ms": 5.53,
+      "mean_ms": 4.54
+    },
+    "concurrent_20_independent_verifications": {
+      "n": 20,
+      "all_303": true,
+      "p50_ms": 59.6,
+      "p95_ms": 65.77,
+      "p99_ms": 65.81
+    }
+  }
+}

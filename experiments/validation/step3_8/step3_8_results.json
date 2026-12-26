@@ -1,0 +1,106 @@
+{
+  "legit_burst_5req_chrome": {
+    "n_trials": 10,
+    "allow": 10,
+    "verify": 0,
+    "block": 0,
+    "outcomes": [
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW"
+    ],
+    "mean_trial_ms": 188.98
+  },
+  "probe_6get_rapid": {
+    "n_requests": 6,
+    "delay_s": 0.0,
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      302
+    ],
+    "final_status": 302,
+    "triggered_verify": true
+  },
+  "probe_8get_rapid": {
+    "n_requests": 8,
+    "delay_s": 0.0,
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      302,
+      302,
+      302
+    ],
+    "final_status": 302,
+    "triggered_verify": true
+  },
+  "probe_6get_slow": {
+    "n_requests": 6,
+    "delay_s": 0.65,
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "final_status": 200,
+    "triggered_verify": false
+  },
+  "concurrency_benchmark": [
+    {
+      "concurrency": 1,
+      "total_requests": 100,
+      "errors": 0,
+      "statuses": {
+        "200": 100
+      },
+      "throughput_rps": 239.94,
+      "p50_ms": 3.74,
+      "p95_ms": 5.91,
+      "p99_ms": 7.46,
+      "mean_ms": 4.14
+    },
+    {
+      "concurrency": 10,
+      "total_requests": 100,
+      "errors": 0,
+      "statuses": {
+        "200": 100
+      },
+      "throughput_rps": 610.59,
+      "p50_ms": 12.94,
+      "p95_ms": 31.6,
+      "p99_ms": 34.94,
+      "mean_ms": 15.37
+    },
+    {
+      "concurrency": 50,
+      "total_requests": 100,
+      "errors": 0,
+      "statuses": {
+        "200": 100
+      },
+      "throughput_rps": 455.48,
+      "p50_ms": 93.25,
+      "p95_ms": 142.42,
+      "p99_ms": 151.91,
+      "mean_ms": 92.56
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "concurrent_same_session_8": {
+    "statuses": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      303,
+      401
+    ],
+    "count_303": 1,
+    "count_401": 7,
+    "passed": true
+  },
+  "repeated_failed_submissions_6": {
+    "statuses": [
+      400,
+      400,
+      400,
+      400,
+      400,
+      429
+    ],
+    "retry_after": "60",
+    "passed": true
+  },
+  "session_challenge_get_flood_11": {
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      429
+    ],
+    "retry_after": "60",
+    "passed": true
+  }
+}

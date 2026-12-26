@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login - SSR Demo App{% endblock %}
+{% block content %}
+<h1>Demo Login</h1>
+{% if message %}
+<div class="notice" role="status">{{ message }}</div>
+{% endif %}
+<form method="post" action="/login">
+  <label for="username">Username</label>
+  <input id="username" name="username" type="text" autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit">Sign In</button>
+</form>
+{% endblock %}

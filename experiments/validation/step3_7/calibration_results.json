@@ -1,0 +1,2774 @@
+{
+  "source": "D:\\captcha\\experiments\\validation\\step3_6_1_results.json",
+  "n_sessions": 110,
+  "s1_exact_reproduction_verified": true,
+  "phase2_rule_attribution_s1": {
+    "tier1_httpx_single": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 1,
+        "risk_score": 0.5,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "AUTOMATED_UA"
+        ],
+        "shadow_flagged": false
+      }
+    ],
+    "tier1_httpx_burst": [
+      {
+        "method": "GET",
+        "path": "/",
+        "req_count": 1,
+        "risk_score": 0.5,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "AUTOMATED_UA"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 2,
+        "risk_score": 0.5,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "AUTOMATED_UA"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/contact",
+        "req_count": 3,
+        "risk_score": 1.0,
+        "decision": "BLOCK",
+        "reason_codes": [
+          "AUTOMATED_UA",
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/search?q=bot",
+        "req_count": 4,
+        "risk_score": 1.0,
+        "decision": "BLOCK",
+        "reason_codes": [
+          "AUTOMATED_UA",
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 5,
+        "risk_score": 1.0,
+        "decision": "BLOCK",
+        "reason_codes": [
+          "AUTOMATED_UA",
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      }
+    ],
+    "tier2_playwright_standard": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 1,
+        "risk_score": 0.5,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "AUTOMATED_UA"
+        ],
+        "shadow_flagged": false
+      }
+    ],
+    "tier3_partial_stealth_login": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 1,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "POST",
+        "path": "/login",
+        "req_count": 2,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      }
+    ],
+    "tier3_partial_stealth_burst": [
+      {
+        "method": "GET",
+        "path": "/",
+        "req_count": 1,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 2,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/contact",
+        "req_count": 3,
+        "risk_score": 0.55,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/search?q=stealth",
+        "req_count": 4,
+        "risk_score": 0.55,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 5,
+        "risk_score": 0.55,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      }
+    ],
+    "legit_mouse_keyboard": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 1,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "POST",
+        "path": "/login",
+        "req_count": 2,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      }
+    ],
+    "legit_keyboard_only": [
+      {
+        "method": "GET",
+        "path": "/contact",
+        "req_count": 1,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "POST",
+        "path": "/contact",
+        "req_count": 2,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      }
+    ],
+    "legit_non_pointer_scroll": [
+      {
+        "method": "GET",
+        "path": "/",
+        "req_count": 1,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/search?q=hub",
+        "req_count": 2,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      }
+    ],
+    "legit_burst_5req": [
+      {
+        "method": "GET",
+        "path": "/",
+        "req_count": 1,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 2,
+        "risk_score": 0.0,
+        "decision": "ALLOW",
+        "reason_codes": [
+          "CLEAN_SESSION"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/contact",
+        "req_count": 3,
+        "risk_score": 0.55,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/search?q=hub",
+        "req_count": 4,
+        "risk_score": 0.55,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      },
+      {
+        "method": "GET",
+        "path": "/login",
+        "req_count": 5,
+        "risk_score": 0.55,
+        "decision": "VERIFY",
+        "reason_codes": [
+          "HIGH_REQUEST_CADENCE",
+          "NO_BEHAVIOURAL_TELEMETRY"
+        ],
+        "shadow_flagged": false
+      }
+    ]
+  },
+  "phase3_strategy_comparison": {
+    "S1": {
+      "description": "Current additive scoring (baseline)",
+      "overall": {
+        "n_total": 110,
+        "n_bot": 70,
+        "n_legit": 40,
+        "bot_decisions": {
+          "ALLOW": 10,
+          "VERIFY": 45,
+          "BLOCK": 15,
+          "shadow_flagged": 0
+        },
+        "legit_decisions": {
+          "ALLOW": 30,
+          "VERIFY": 10,
+          "BLOCK": 0,
+          "shadow_flagged": 0
+        },
+        "strict_block_only": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 55,
+          "tn": 40,
+          "block_recall": 0.2143,
+          "block_recall_wilson_95ci": [
+            0.1344,
+            0.3239
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.7857,
+          "fnr_wilson_95ci": [
+            0.6761,
+            0.8656
+          ],
+          "precision": 1.0,
+          "recall": 0.2143,
+          "f1": 0.3529
+        },
+        "mitigation_verify_or_block": {
+          "tp": 60,
+          "fp": 10,
+          "fn": 10,
+          "tn": 30,
+          "bot_verify_rate": 0.6429,
+          "bot_verify_rate_wilson_95ci": [
+            0.5259,
+            0.745
+          ],
+          "legit_verify_rate": 0.25,
+          "legit_verify_rate_wilson_95ci": [
+            0.1419,
+            0.4019
+          ],
+          "mitigation_recall": 0.8571,
+          "mitigation_recall_wilson_95ci": [
+            0.7566,
+            0.9205
+          ],
+          "fpr": 0.25,
+          "fpr_wilson_95ci": [
+            0.1419,
+            0.4019
+          ],
+          "fnr": 0.1429,
+          "fnr_wilson_95ci": [
+            0.0795,
+            0.2434
+          ],
+          "precision": 0.8571,
+          "recall": 0.8571,
+          "f1": 0.8571
+        }
+      },
+      "per_bot_tier": {
+        "tier1_httpx": {
+          "ground_truth": "bot",
+          "n": 30,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.5,
+          "verify_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "block_rate": 0.5,
+          "block_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8865,
+            1.0
+          ],
+          "fnr_strict_block": 0.5,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 10,
+          "VERIFY": 10,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.5,
+          "verify_rate": 0.5,
+          "verify_rate_wilson_95ci": [
+            0.2993,
+            0.7007
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 0.5,
+          "mitigation_rate_wilson_95ci": [
+            0.2993,
+            0.7007
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.5
+        }
+      },
+      "per_modality": {
+        "mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "rapid_burst_get": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.7225,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 1.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.7225,
+            1.0
+          ]
+        }
+      },
+      "per_category": {
+        "tier1_httpx_single": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier1_httpx_burst": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "block_rate": 1.0,
+          "block_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 0.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright_standard": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth_login": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "tier3_partial_stealth_burst": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.7225,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7225,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "legit_mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_burst_5req": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.7225,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 1.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.7225,
+            1.0
+          ]
+        }
+      }
+    },
+    "S2": {
+      "description": "Correlation-aware scoring (dedup HIGH_REQUEST_CADENCE + NO_BEHAVIOURAL_TELEMETRY on GET)",
+      "overall": {
+        "n_total": 110,
+        "n_bot": 70,
+        "n_legit": 40,
+        "bot_decisions": {
+          "ALLOW": 20,
+          "VERIFY": 35,
+          "BLOCK": 15,
+          "shadow_flagged": 0
+        },
+        "legit_decisions": {
+          "ALLOW": 40,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0
+        },
+        "strict_block_only": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 55,
+          "tn": 40,
+          "block_recall": 0.2143,
+          "block_recall_wilson_95ci": [
+            0.1344,
+            0.3239
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.7857,
+          "fnr_wilson_95ci": [
+            0.6761,
+            0.8656
+          ],
+          "precision": 1.0,
+          "recall": 0.2143,
+          "f1": 0.3529
+        },
+        "mitigation_verify_or_block": {
+          "tp": 50,
+          "fp": 0,
+          "fn": 20,
+          "tn": 40,
+          "bot_verify_rate": 0.5,
+          "bot_verify_rate_wilson_95ci": [
+            0.386,
+            0.614
+          ],
+          "legit_verify_rate": 0.0,
+          "legit_verify_rate_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "mitigation_recall": 0.7143,
+          "mitigation_recall_wilson_95ci": [
+            0.5995,
+            0.8068
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.2857,
+          "fnr_wilson_95ci": [
+            0.1932,
+            0.4005
+          ],
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        }
+      },
+      "per_bot_tier": {
+        "tier1_httpx": {
+          "ground_truth": "bot",
+          "n": 30,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.5,
+          "verify_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "block_rate": 0.5,
+          "block_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8865,
+            1.0
+          ],
+          "fnr_strict_block": 0.5,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 20,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        }
+      },
+      "per_modality": {
+        "mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "rapid_burst_get": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        }
+      },
+      "per_category": {
+        "tier1_httpx_single": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier1_httpx_burst": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "block_rate": 1.0,
+          "block_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 0.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright_standard": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth_login": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "tier3_partial_stealth_burst": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "legit_mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_burst_5req": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        }
+      }
+    },
+    "S3": {
+      "description": "Missing-telemetry-neutral scoring (NO_BEHAVIOURAL_TELEMETRY=0.0 on GET)",
+      "overall": {
+        "n_total": 110,
+        "n_bot": 70,
+        "n_legit": 40,
+        "bot_decisions": {
+          "ALLOW": 20,
+          "VERIFY": 35,
+          "BLOCK": 15,
+          "shadow_flagged": 0
+        },
+        "legit_decisions": {
+          "ALLOW": 40,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0
+        },
+        "strict_block_only": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 55,
+          "tn": 40,
+          "block_recall": 0.2143,
+          "block_recall_wilson_95ci": [
+            0.1344,
+            0.3239
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.7857,
+          "fnr_wilson_95ci": [
+            0.6761,
+            0.8656
+          ],
+          "precision": 1.0,
+          "recall": 0.2143,
+          "f1": 0.3529
+        },
+        "mitigation_verify_or_block": {
+          "tp": 50,
+          "fp": 0,
+          "fn": 20,
+          "tn": 40,
+          "bot_verify_rate": 0.5,
+          "bot_verify_rate_wilson_95ci": [
+            0.386,
+            0.614
+          ],
+          "legit_verify_rate": 0.0,
+          "legit_verify_rate_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "mitigation_recall": 0.7143,
+          "mitigation_recall_wilson_95ci": [
+            0.5995,
+            0.8068
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.2857,
+          "fnr_wilson_95ci": [
+            0.1932,
+            0.4005
+          ],
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        }
+      },
+      "per_bot_tier": {
+        "tier1_httpx": {
+          "ground_truth": "bot",
+          "n": 30,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.5,
+          "verify_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "block_rate": 0.5,
+          "block_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8865,
+            1.0
+          ],
+          "fnr_strict_block": 0.5,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 20,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        }
+      },
+      "per_modality": {
+        "mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "rapid_burst_get": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        }
+      },
+      "per_category": {
+        "tier1_httpx_single": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier1_httpx_burst": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "block_rate": 1.0,
+          "block_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 0.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright_standard": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth_login": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "tier3_partial_stealth_burst": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "legit_mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_burst_5req": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        }
+      }
+    },
+    "S4": {
+      "description": "Multi-signal corroboration (>=2 independent signals or UA/trap>=0.45 for VERIFY)",
+      "overall": {
+        "n_total": 110,
+        "n_bot": 70,
+        "n_legit": 40,
+        "bot_decisions": {
+          "ALLOW": 20,
+          "VERIFY": 35,
+          "BLOCK": 15,
+          "shadow_flagged": 0
+        },
+        "legit_decisions": {
+          "ALLOW": 40,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0
+        },
+        "strict_block_only": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 55,
+          "tn": 40,
+          "block_recall": 0.2143,
+          "block_recall_wilson_95ci": [
+            0.1344,
+            0.3239
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.7857,
+          "fnr_wilson_95ci": [
+            0.6761,
+            0.8656
+          ],
+          "precision": 1.0,
+          "recall": 0.2143,
+          "f1": 0.3529
+        },
+        "mitigation_verify_or_block": {
+          "tp": 50,
+          "fp": 0,
+          "fn": 20,
+          "tn": 40,
+          "bot_verify_rate": 0.5,
+          "bot_verify_rate_wilson_95ci": [
+            0.386,
+            0.614
+          ],
+          "legit_verify_rate": 0.0,
+          "legit_verify_rate_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "mitigation_recall": 0.7143,
+          "mitigation_recall_wilson_95ci": [
+            0.5995,
+            0.8068
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.2857,
+          "fnr_wilson_95ci": [
+            0.1932,
+            0.4005
+          ],
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        }
+      },
+      "per_bot_tier": {
+        "tier1_httpx": {
+          "ground_truth": "bot",
+          "n": 30,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.5,
+          "verify_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "block_rate": 0.5,
+          "block_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8865,
+            1.0
+          ],
+          "fnr_strict_block": 0.5,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 20,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        }
+      },
+      "per_modality": {
+        "mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "rapid_burst_get": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        }
+      },
+      "per_category": {
+        "tier1_httpx_single": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier1_httpx_burst": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "block_rate": 1.0,
+          "block_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 0.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright_standard": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth_login": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "tier3_partial_stealth_burst": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "legit_mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_burst_5req": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        }
+      }
+    },
+    "S5": {
+      "description": "Confidence/abstention scoring (abstain to ALLOW + shadow-flag on single cadence GET)",
+      "overall": {
+        "n_total": 110,
+        "n_bot": 70,
+        "n_legit": 40,
+        "bot_decisions": {
+          "ALLOW": 20,
+          "VERIFY": 35,
+          "BLOCK": 15,
+          "shadow_flagged": 10
+        },
+        "legit_decisions": {
+          "ALLOW": 40,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 10
+        },
+        "strict_block_only": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 55,
+          "tn": 40,
+          "block_recall": 0.2143,
+          "block_recall_wilson_95ci": [
+            0.1344,
+            0.3239
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.7857,
+          "fnr_wilson_95ci": [
+            0.6761,
+            0.8656
+          ],
+          "precision": 1.0,
+          "recall": 0.2143,
+          "f1": 0.3529
+        },
+        "mitigation_verify_or_block": {
+          "tp": 50,
+          "fp": 0,
+          "fn": 20,
+          "tn": 40,
+          "bot_verify_rate": 0.5,
+          "bot_verify_rate_wilson_95ci": [
+            0.386,
+            0.614
+          ],
+          "legit_verify_rate": 0.0,
+          "legit_verify_rate_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "mitigation_recall": 0.7143,
+          "mitigation_recall_wilson_95ci": [
+            0.5995,
+            0.8068
+          ],
+          "fpr": 0.0,
+          "fpr_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "fnr": 0.2857,
+          "fnr_wilson_95ci": [
+            0.1932,
+            0.4005
+          ],
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        }
+      },
+      "per_bot_tier": {
+        "tier1_httpx": {
+          "ground_truth": "bot",
+          "n": 30,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.5,
+          "verify_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "block_rate": 0.5,
+          "block_rate_wilson_95ci": [
+            0.3315,
+            0.6685
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8865,
+            1.0
+          ],
+          "fnr_strict_block": 0.5,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 20,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 10,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        }
+      },
+      "per_modality": {
+        "mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "rapid_burst_get": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 10,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        }
+      },
+      "per_category": {
+        "tier1_httpx_single": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 15,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier1_httpx_burst": {
+          "ground_truth": "bot",
+          "n": 15,
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 15,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2039
+          ],
+          "block_rate": 1.0,
+          "block_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.7961,
+            1.0
+          ],
+          "fnr_strict_block": 0.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier2_playwright_standard": {
+          "ground_truth": "bot",
+          "n": 20,
+          "ALLOW": 0,
+          "VERIFY": 20,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 0.0,
+          "verify_rate": 1.0,
+          "verify_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.1611
+          ],
+          "mitigation_rate": 1.0,
+          "mitigation_rate_wilson_95ci": [
+            0.8389,
+            1.0
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 0.0
+        },
+        "tier3_partial_stealth_login": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "tier3_partial_stealth_burst": {
+          "ground_truth": "bot",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 10,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "mitigation_rate": 0.0,
+          "mitigation_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fnr_strict_block": 1.0,
+          "fnr_allow_only": 1.0
+        },
+        "legit_mouse_keyboard": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_keyboard_only": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_non_pointer_scroll": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 0,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        },
+        "legit_burst_5req": {
+          "ground_truth": "legit",
+          "n": 10,
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0,
+          "shadow_flagged": 10,
+          "allow_rate": 1.0,
+          "verify_rate": 0.0,
+          "verify_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "block_rate": 0.0,
+          "block_rate_wilson_95ci": [
+            0.0,
+            0.2775
+          ],
+          "fpr_strict_block": 0.0,
+          "fpr_verify_or_block": 0.0,
+          "fpr_verify_or_block_wilson_95ci": [
+            0.0,
+            0.2775
+          ]
+        }
+      }
+    }
+  }
+}

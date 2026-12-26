@@ -1,0 +1,850 @@
+{
+  "sensitivity_sweep": [
+    {
+      "config": "4req/10s",
+      "min_get_samples": 4,
+      "window_s": 10.0,
+      "strict_block_recall": 0.2,
+      "strict_block_recall_ci": [
+        0.1124,
+        0.3304
+      ],
+      "false_block_rate": 0.0,
+      "false_verify_rate": 0.1,
+      "false_verify_rate_ci": [
+        0.0552,
+        0.1744
+      ],
+      "mitigation_recall": 0.8,
+      "mitigation_recall_ci": [
+        0.6696,
+        0.8876
+      ],
+      "mitigation_precision": 0.8,
+      "mitigation_f1": 0.8,
+      "per_scenario": {
+        "01_legit_slow_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "02_legit_rapid_5get": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "03_legit_sustained_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "04_bot_get_low_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "05_bot_get_high_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "06_bot_post_automation": {
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 10
+        },
+        "07_bot_slow_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "08_bot_burst_partial_stealth": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "09_legit_keyboard_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "10_legit_scroll_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "11_legit_mouse_keyboard": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "12_legit_autofill_rapid": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "13_legit_delayed_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "14_legit_missing_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "15_legit_invalid_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        }
+      }
+    },
+    {
+      "config": "6req/10s",
+      "min_get_samples": 6,
+      "window_s": 10.0,
+      "strict_block_recall": 0.2,
+      "strict_block_recall_ci": [
+        0.1124,
+        0.3304
+      ],
+      "false_block_rate": 0.0,
+      "false_verify_rate": 0.0,
+      "false_verify_rate_ci": [
+        0.0,
+        0.037
+      ],
+      "mitigation_recall": 0.6,
+      "mitigation_recall_ci": [
+        0.4618,
+        0.7239
+      ],
+      "mitigation_precision": 1.0,
+      "mitigation_f1": 0.75,
+      "per_scenario": {
+        "01_legit_slow_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "02_legit_rapid_5get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "03_legit_sustained_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "04_bot_get_low_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "05_bot_get_high_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "06_bot_post_automation": {
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 10
+        },
+        "07_bot_slow_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "08_bot_burst_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "09_legit_keyboard_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "10_legit_scroll_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "11_legit_mouse_keyboard": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "12_legit_autofill_rapid": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "13_legit_delayed_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "14_legit_missing_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "15_legit_invalid_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        }
+      }
+    },
+    {
+      "config": "8req/10s",
+      "min_get_samples": 8,
+      "window_s": 10.0,
+      "strict_block_recall": 0.2,
+      "strict_block_recall_ci": [
+        0.1124,
+        0.3304
+      ],
+      "false_block_rate": 0.0,
+      "false_verify_rate": 0.0,
+      "false_verify_rate_ci": [
+        0.0,
+        0.037
+      ],
+      "mitigation_recall": 0.6,
+      "mitigation_recall_ci": [
+        0.4618,
+        0.7239
+      ],
+      "mitigation_precision": 1.0,
+      "mitigation_f1": 0.75,
+      "per_scenario": {
+        "01_legit_slow_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "02_legit_rapid_5get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "03_legit_sustained_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "04_bot_get_low_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "05_bot_get_high_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "06_bot_post_automation": {
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 10
+        },
+        "07_bot_slow_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "08_bot_burst_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "09_legit_keyboard_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "10_legit_scroll_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "11_legit_mouse_keyboard": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "12_legit_autofill_rapid": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "13_legit_delayed_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "14_legit_missing_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "15_legit_invalid_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        }
+      }
+    },
+    {
+      "config": "10req/10s",
+      "min_get_samples": 10,
+      "window_s": 10.0,
+      "strict_block_recall": 0.2,
+      "strict_block_recall_ci": [
+        0.1124,
+        0.3304
+      ],
+      "false_block_rate": 0.0,
+      "false_verify_rate": 0.0,
+      "false_verify_rate_ci": [
+        0.0,
+        0.037
+      ],
+      "mitigation_recall": 0.6,
+      "mitigation_recall_ci": [
+        0.4618,
+        0.7239
+      ],
+      "mitigation_precision": 1.0,
+      "mitigation_f1": 0.75,
+      "per_scenario": {
+        "01_legit_slow_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "02_legit_rapid_5get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "03_legit_sustained_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "04_bot_get_low_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "05_bot_get_high_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "06_bot_post_automation": {
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 10
+        },
+        "07_bot_slow_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "08_bot_burst_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "09_legit_keyboard_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "10_legit_scroll_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "11_legit_mouse_keyboard": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "12_legit_autofill_rapid": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "13_legit_delayed_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "14_legit_missing_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "15_legit_invalid_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        }
+      }
+    },
+    {
+      "config": "4req/5s",
+      "min_get_samples": 4,
+      "window_s": 5.0,
+      "strict_block_recall": 0.2,
+      "strict_block_recall_ci": [
+        0.1124,
+        0.3304
+      ],
+      "false_block_rate": 0.0,
+      "false_verify_rate": 0.1,
+      "false_verify_rate_ci": [
+        0.0552,
+        0.1744
+      ],
+      "mitigation_recall": 0.8,
+      "mitigation_recall_ci": [
+        0.6696,
+        0.8876
+      ],
+      "mitigation_precision": 0.8,
+      "mitigation_f1": 0.8,
+      "per_scenario": {
+        "01_legit_slow_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "02_legit_rapid_5get": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "03_legit_sustained_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "04_bot_get_low_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "05_bot_get_high_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "06_bot_post_automation": {
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 10
+        },
+        "07_bot_slow_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "08_bot_burst_partial_stealth": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "09_legit_keyboard_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "10_legit_scroll_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "11_legit_mouse_keyboard": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "12_legit_autofill_rapid": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "13_legit_delayed_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "14_legit_missing_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "15_legit_invalid_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        }
+      }
+    },
+    {
+      "config": "6req/5s",
+      "min_get_samples": 6,
+      "window_s": 5.0,
+      "strict_block_recall": 0.2,
+      "strict_block_recall_ci": [
+        0.1124,
+        0.3304
+      ],
+      "false_block_rate": 0.0,
+      "false_verify_rate": 0.0,
+      "false_verify_rate_ci": [
+        0.0,
+        0.037
+      ],
+      "mitigation_recall": 0.6,
+      "mitigation_recall_ci": [
+        0.4618,
+        0.7239
+      ],
+      "mitigation_precision": 1.0,
+      "mitigation_f1": 0.75,
+      "per_scenario": {
+        "01_legit_slow_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "02_legit_rapid_5get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "03_legit_sustained_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "04_bot_get_low_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "05_bot_get_high_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "06_bot_post_automation": {
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 10
+        },
+        "07_bot_slow_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "08_bot_burst_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "09_legit_keyboard_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "10_legit_scroll_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "11_legit_mouse_keyboard": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "12_legit_autofill_rapid": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "13_legit_delayed_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "14_legit_missing_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "15_legit_invalid_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        }
+      }
+    },
+    {
+      "config": "6req/15s",
+      "min_get_samples": 6,
+      "window_s": 15.0,
+      "strict_block_recall": 0.2,
+      "strict_block_recall_ci": [
+        0.1124,
+        0.3304
+      ],
+      "false_block_rate": 0.0,
+      "false_verify_rate": 0.0,
+      "false_verify_rate_ci": [
+        0.0,
+        0.037
+      ],
+      "mitigation_recall": 0.6,
+      "mitigation_recall_ci": [
+        0.4618,
+        0.7239
+      ],
+      "mitigation_precision": 1.0,
+      "mitigation_f1": 0.75,
+      "per_scenario": {
+        "01_legit_slow_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "02_legit_rapid_5get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "03_legit_sustained_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "04_bot_get_low_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "05_bot_get_high_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "06_bot_post_automation": {
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 10
+        },
+        "07_bot_slow_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "08_bot_burst_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "09_legit_keyboard_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "10_legit_scroll_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "11_legit_mouse_keyboard": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "12_legit_autofill_rapid": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "13_legit_delayed_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "14_legit_missing_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "15_legit_invalid_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        }
+      }
+    },
+    {
+      "config": "8req/15s",
+      "min_get_samples": 8,
+      "window_s": 15.0,
+      "strict_block_recall": 0.2,
+      "strict_block_recall_ci": [
+        0.1124,
+        0.3304
+      ],
+      "false_block_rate": 0.0,
+      "false_verify_rate": 0.0,
+      "false_verify_rate_ci": [
+        0.0,
+        0.037
+      ],
+      "mitigation_recall": 0.6,
+      "mitigation_recall_ci": [
+        0.4618,
+        0.7239
+      ],
+      "mitigation_precision": 1.0,
+      "mitigation_f1": 0.75,
+      "per_scenario": {
+        "01_legit_slow_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "02_legit_rapid_5get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "03_legit_sustained_get": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "04_bot_get_low_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "05_bot_get_high_rate_scraper": {
+          "ALLOW": 0,
+          "VERIFY": 10,
+          "BLOCK": 0
+        },
+        "06_bot_post_automation": {
+          "ALLOW": 0,
+          "VERIFY": 0,
+          "BLOCK": 10
+        },
+        "07_bot_slow_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "08_bot_burst_partial_stealth": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "09_legit_keyboard_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "10_legit_scroll_only": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "11_legit_mouse_keyboard": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "12_legit_autofill_rapid": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "13_legit_delayed_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "14_legit_missing_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        },
+        "15_legit_invalid_telemetry": {
+          "ALLOW": 10,
+          "VERIFY": 0,
+          "BLOCK": 0
+        }
+      }
+    }
+  ],
+  "adversarial_timing_6req_10s": [
+    {
+      "case": "A1_just_below_threshold_5req_2s",
+      "n_requests": 5,
+      "duration_s": 2.0,
+      "decision": "ALLOW",
+      "max_score": 0.0,
+      "reasons": []
+    },
+    {
+      "case": "A2_just_above_threshold_6req_2_5s",
+      "n_requests": 6,
+      "duration_s": 2.5,
+      "decision": "VERIFY",
+      "max_score": 0.45,
+      "reasons": [
+        "ROLLING_GET_BURST_CADENCE"
+      ]
+    },
+    {
+      "case": "A3_two_bursts_separated_by_11s_pause",
+      "n_requests": 10,
+      "duration_s": 13.9,
+      "decision": "ALLOW",
+      "max_score": 0.0,
+      "reasons": []
+    },
+    {
+      "case": "A4_slow_distributed_12req_1_8s_spacing",
+      "n_requests": 12,
+      "duration_s": 19.8,
+      "decision": "ALLOW",
+      "max_score": 0.0,
+      "reasons": []
+    },
+    {
+      "case": "A5_repeated_mini_bursts_4_pause_2s_4",
+      "n_requests": 8,
+      "duration_s": 3.8,
+      "decision": "VERIFY",
+      "max_score": 0.45,
+      "reasons": [
+        "ROLLING_GET_BURST_CADENCE"
+      ]
+    }
+  ]
+}

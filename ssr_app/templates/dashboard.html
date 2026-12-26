@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Adaptive CAPTCHA – Security Monitoring Dashboard</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 38%),
+                 radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.08), transparent 40%),
+                 #070b14;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-alt: rgba(22, 33, 58, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --allow: #10b981;
+      --verify: #f59e0b;
+      --block: #ef4444;
+      --info: #6366f1;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+    a, button { color: inherit; }
+    button:focus-visible, a:focus-visible, [role="tab"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .badge-ok { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.12); }
+    .badge-warn { color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+    .badge-bad { color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.14); }
+    .badge-info { color: #a5b4fc; border-color: rgba(99, 102, 241, 0.45); background: rgba(99, 102, 241, 0.14); }
+    .badge-muted { color: #cbd5e1; border-color: rgba(148, 163, 184, 0.3); background: rgba(100, 116, 139, 0.16); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-warn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .btn-warn:hover:not(:disabled) { border-color: var(--verify); background: rgba(245, 158, 11, 0.14); }
+    .btn-danger { border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+    .btn-danger:hover:not(:disabled) { border-color: var(--block); background: rgba(239, 68, 68, 0.16); }
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      border-radius: 12px;
+      margin-bottom: 1.15rem;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.18));
+      border-color: var(--border-strong);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.15);
+    }
+    .tabpanel[hidden] { display: none; }
+    .banner {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      margin-bottom: 1.15rem;
+      font-size: 0.88rem;
+    }
+    .banner[hidden] { display: none; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .card {
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      transition: border-color 0.2s ease;
+    }
+    .card:hover { border-color: rgba(148, 163, 184, 0.32); }
+    .card-label {
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .card-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0.3rem 0 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-note { font-size: 0.78rem; color: var(--muted); margin: 0; }
+    .panel {
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1.25rem;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .panel h2 { margin: 0 0 0.3rem; font-size: 1.05rem; font-weight: 700; }
+    .panel-desc { margin: 0; font-size: 0.83rem; color: var(--muted); }
+    .donut-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.75rem;
+      margin-top: 0.5rem;
+    }
+    .legend {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.7rem;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      border-left: 4px solid var(--muted);
+    }
+    .rule-list, .kv-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .rule-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+    .rule-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.87rem;
+      margin-bottom: 0.3rem;
+    }
+    .rule-name { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; }
+    .rule-desc { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.45rem; }
+    .bar-track {
+      height: 7px;
+      background: #070b14;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--info));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .empty-state {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    /* Toast Alert Stack */
+    .alert-stack {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-width: 390px;
+      width: calc(100vw - 2rem);
+      pointer-events: none;
+    }
+    .alert-toast {
+      pointer-events: auto;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      animation: slideIn 0.25s ease-out;
+    }
+    .alert-toast.alert-block {
+      border-color: rgba(239, 68, 68, 0.7);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.25);
+    }
+    .alert-toast.alert-verify {
+      border-color: rgba(245, 158, 11, 0.65);
+      padding: 0.65rem 0.85rem;
+    }
+    .alert-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-bottom: 0.3rem;
+    }
+    .alert-block .alert-head { color: #fca5a5; }
+    .alert-verify .alert-head { color: #fcd34d; font-size: 0.8rem; }
+    .alert-body { font-size: 0.78rem; color: #e2e8f0; line-height: 1.4; }
+    .alert-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 0.2rem;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    /* Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: grid;
+      place-items: center;
+      z-index: 1100;
+      padding: 1rem;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-box {
+      max-width: 460px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 1.25rem;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+    }
+    .modal-box h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+    .modal-box p { margin: 0 0 1rem; font-size: 0.87rem; color: var(--muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.65rem; }
+    .action-msg {
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .action-msg[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div id="alert-stack" class="alert-stack" aria-live="polite" aria-label="Security alert notifications"></div>
+
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <h3 id="modal-title">Confirm Action</h3>
+      <p id="modal-desc"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn" type="button">Cancel</button>
+        <button id="modal-confirm" class="btn btn-danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Adaptive CAPTCHA – Security Monitoring Dashboard</h1>
+          <p class="subtitle">Read-only aggregate middleware telemetry &amp; authorized management (zero PII, zero session identifiers)</p>
+        </div>
+      </div>
+      <div class="controls">
+        <span id="conn-badge" class="badge badge-info" role="status" aria-live="polite">Status: Initializing</span>
+        <span id="last-updated" class="badge badge-muted">Updated: --</span>
+        <button id="toggle-refresh" class="btn" type="button" aria-pressed="false">Pause Refresh</button>
+      </div>
+    </header>
+
+    <div id="degraded-banner" class="banner" role="alert" hidden>
+      Data connection degraded: PDP metrics are currently unavailable or invalid. Displaying unavailable state without fabricating metrics.
+    </div>
+
+    <nav class="tablist glass" role="tablist" aria-label="Dashboard sections">
+      <button id="tabbtn-overview" class="tab-btn" role="tab" type="button" aria-selected="true" aria-controls="tab-overview">OVERVIEW</button>
+      <button id="tabbtn-detection" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="tab-detection">DETECTION ACTIVITY</button>
+      <button id="tabbtn-challenge" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="tab-challenge">CHALLENGE MONITORING</button>
+      <button id="tabbtn-events" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="tab-events">SECURITY EVENTS</button>
+      <button id="tabbtn-health" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="tab-health">SYSTEM HEALTH</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-overview">
+        <div class="cards-grid">
+          <article class="card glass">
+            <div class="card-label">Total Requests Evaluated</div>
+            <div id="m-requests-total" class="card-value">--</div>
+            <p class="card-note">Protected evaluations processed by PDP</p>
+          </article>
+          <article class="card glass">
+            <div class="card-label">Requests Blocked</div>
+            <div id="m-block-count" class="card-value" style="color:var(--block);">--</div>
+            <p class="card-note">Blocked by policy signals (not confirmed bots)</p>
+          </article>
+          <article class="card glass">
+            <div class="card-label">Verification Challenges Issued</div>
+            <div id="m-challenge-served" class="card-value" style="color:var(--verify);">--</div>
+            <p class="card-note">Accessible micro-challenge pages served</p>
+          </article>
+          <article class="card glass">
+            <div class="card-label">Challenges Completed</div>
+            <div id="m-challenge-verified" class="card-value" style="color:var(--allow);">--</div>
+            <p class="card-note">Rotated sessions granted bounded discount</p>
+          </article>
+          <article class="card glass">
+            <div class="card-label">Failed Challenge Attempts</div>
+            <div id="m-challenge-failed" class="card-value">--</div>
+            <p class="card-note">Invalid CSRF, Origin, or missing confirmation</p>
+          </article>
+          <article class="card glass">
+            <div class="card-label">Rate-Limit Events (429)</div>
+            <div id="m-challenge-rate-limited" class="card-value">--</div>
+            <p class="card-note">Challenge dispatch, GET, or verify throttles</p>
+          </article>
+          <article class="card glass">
+            <div class="card-label">Active Sessions</div>
+            <div id="m-active-sessions" class="card-value" style="color:var(--accent);">--</div>
+            <p class="card-note">Live ephemeral TTL cache entries (never reset)</p>
+          </article>
+          <article class="card glass">
+            <div class="card-label">System Status</div>
+            <div id="m-system-status" class="card-value">--</div>
+            <p class="card-note">Aggregate PDP + SSR availability</p>
+          </article>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2>Decision Distribution</h2>
+              <p class="panel-desc">These represent middleware policy decisions based on configured automation-risk signals, not confirmed human/bot classifications.</p>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg id="decision-svg" width="180" height="180" viewBox="0 0 170 170" role="img" aria-label="Decision distribution donut chart">
+              <circle cx="85" cy="85" r="64" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="22"></circle>
+              <g id="donut-segments" transform="rotate(-90 85 85)"></g>
+              <text id="donut-total" x="85" y="82" text-anchor="middle" fill="#f3f4f6" font-size="22" font-weight="700">0</text>
+              <text x="85" y="102" text-anchor="middle" fill="#94a3b8" font-size="11">Evaluations</text>
+            </svg>
+            <div class="legend">
+              <div class="legend-row" style="border-left-color:var(--allow);">
+                <span>ALLOW (Normal Policy)</span>
+                <strong id="d-allow" class="mono">--</strong>
+              </div>
+              <div class="legend-row" style="border-left-color:var(--verify);">
+                <span>VERIFY (Step-Up Challenge)</span>
+                <strong id="d-verify" class="mono">--</strong>
+              </div>
+              <div class="legend-row" style="border-left-color:var(--block);">
+                <span>BLOCK (HTTP 403)</span>
+                <strong id="d-block" class="mono">--</strong>
+              </div>
+              <div class="legend-row" style="border-left-color:var(--info);">
+                <span>Evaluation Timeout / Fail-Open</span>
+                <strong id="d-timeout" class="mono">--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DETECTION ACTIVITY -->
+      <section id="tab-detection" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-detection" hidden>
+        <div class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2>Detection Mechanisms &amp; Risk Contributions</h2>
+              <p class="panel-desc">Live scoring rules contribute to ALLOW/VERIFY/BLOCK decisions. Shadow-only, dormant, and disabled mechanisms do not contribute to live blocking.</p>
+            </div>
+          </div>
+          <div id="detection-rules" class="rule-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CHALLENGE MONITORING -->
+      <section id="tab-challenge" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-challenge" hidden>
+        <div class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2>Challenge Lifecycle Monitoring</h2>
+              <p class="panel-desc">Mutually exclusive challenge outcomes, atomic session rotation, and bounded rate-limiting.</p>
+            </div>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span>Challenges Served (GET /_mw/challenge)</span><strong id="c-served" class="mono">--</strong></div>
+            <div class="kv-row"><span>Challenges Verified (Atomic Rotation)</span><strong id="c-verified" class="mono">--</strong></div>
+            <div class="kv-row"><span>Failed Submissions (Invalid / Missing Confirm)</span><strong id="c-failed" class="mono">--</strong></div>
+            <div class="kv-row"><span>Expired Challenges (Token / CSRF Expiry)</span><strong id="c-expired" class="mono">--</strong></div>
+            <div class="kv-row"><span>Replay / Concurrency Rejections</span><strong id="c-replay" class="mono">--</strong></div>
+            <div class="kv-row"><span>Rate-Limit Events (HTTP 429)</span><strong id="c-ratelimit" class="mono">--</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SECURITY EVENTS -->
+      <section id="tab-events" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-events" hidden>
+        <div class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2>Recent Security Events (Latest 50 Retained)</h2>
+              <p class="panel-desc">Actual privacy-safe events persisted in SQLite (zero session IDs, raw IPs, User-Agents, or raw telemetry).</p>
+            </div>
+            <div class="actions-bar">
+              <a id="btn-export-pdf" class="btn" href="/api/dashboard/export?format=pdf">Export PDF</a>
+              <a id="btn-export-txt" class="btn" href="/api/dashboard/export?format=txt">Export TXT</a>
+              <button id="btn-clear-events" class="btn btn-warn" type="button">Clear Recent Events</button>
+              <button id="btn-reset-stats" class="btn btn-danger" type="button">Reset Dashboard Statistics</button>
+            </div>
+          </div>
+          <div id="action-feedback" class="action-msg" role="status" aria-live="polite" hidden></div>
+          <div id="events-empty" class="empty-state">No security events recorded yet.</div>
+          <div id="events-table-wrap" class="table-wrap" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">UTC Timestamp</th>
+                  <th scope="col">Event Type</th>
+                  <th scope="col">Decision</th>
+                  <th scope="col">Reason Codes</th>
+                  <th scope="col">HTTP Method</th>
+                  <th scope="col">Risk / PDP Status</th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SYSTEM HEALTH -->
+      <section id="tab-health" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-health" hidden>
+        <div class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2>System &amp; Persistence Health</h2>
+              <p class="panel-desc">Live component availability. Unavailable services are reported as degraded, never fabricated.</p>
+            </div>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span>NGINX PEP</span><span id="h-nginx" class="badge badge-muted">External Proxy (Not Probed by SSR)</span></div>
+            <div class="kv-row"><span>FastAPI PDP</span><span id="h-pdp" class="badge badge-muted">--</span></div>
+            <div class="kv-row"><span>Flask SSR Application</span><span id="h-ssr" class="badge badge-muted">--</span></div>
+            <div class="kv-row"><span>Telemetry Pipeline</span><span id="h-telemetry" class="badge badge-muted">--</span></div>
+            <div class="kv-row"><span>SQLite Persistence</span><span id="h-persistence" class="badge badge-muted">--</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script id="initial-summary" type="application/json">{{ summary | tojson }}</script>
+  <script>
+    (function () {
+      "use strict";
+
+      var POLL_MS = 5000;
+      var paused = false;
+      var inFlight = false;
+      var actionInFlight = false;
+      var initialLoaded = false;
+      var seenEventKeys = new Set();
+
+      var el = function (id) { return document.getElementById(id); };
+
+      function setText(id, val) {
+        var node = el(id);
+        if (node) node.textContent = String(val);
+      }
+
+      function setBadge(node, cls, label) {
+        if (!node) return;
+        node.className = "badge " + cls;
+        node.textContent = label;
+      }
+
+      // Tabs
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var tabPanels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tabId) {
+        for (var i = 0; i < tabBtns.length; i++) {
+          var active = tabBtns[i].getAttribute("aria-controls") === tabId;
+          tabBtns[i].setAttribute("aria-selected", active ? "true" : "false");
+        }
+        for (var j = 0; j < tabPanels.length; j++) {
+          tabPanels[j].hidden = tabPanels[j].id !== tabId;
+        }
+      }
+
+      for (var t = 0; t < tabBtns.length; t++) {
+        (function (btn, idx) {
+          btn.addEventListener("click", function () {
+            activateTab(btn.getAttribute("aria-controls"));
+          });
+          btn.addEventListener("keydown", function (ev) {
+            var nextIdx = idx;
+            if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabBtns.length;
+            else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+            else return;
+            ev.preventDefault();
+            tabBtns[nextIdx].focus();
+            activateTab(tabBtns[nextIdx].getAttribute("aria-controls"));
+          });
+        })(tabBtns[t], t);
+      }
+
+      function eventIdentity(ev) {
+        if (ev && typeof ev.event_id === "number") {
+          return "id:" + ev.event_id;
+        }
+        var rc = Array.isArray(ev && ev.reason_codes) ? ev.reason_codes.join(",") : "";
+        return [ev && ev.ts_utc, ev && ev.event_type, ev && ev.decision, ev && ev.method, rc].join("|");
+      }
+
+      function showSecurityToast(ev) {
+        if (!ev || (ev.decision !== "BLOCK" && ev.decision !== "VERIFY")) return;
+        var isBlock = ev.decision === "BLOCK";
+        var stack = el("alert-stack");
+        var toast = document.createElement("div");
+        toast.className = "alert-toast " + (isBlock ? "alert-block" : "alert-verify");
+        toast.setAttribute("role", "status");
+
+        var head = document.createElement("div");
+        head.className = "alert-head";
+        var title = document.createElement("span");
+        title.textContent = isBlock ? "SECURITY ALERT — REQUEST BLOCKED" : "STEP-UP VERIFICATION TRIGGERED";
+        var closeBtn = document.createElement("button");
+        closeBtn.className = "alert-close";
+        closeBtn.type = "button";
+        closeBtn.setAttribute("aria-label", "Dismiss notification");
+        closeBtn.textContent = "×";
+        closeBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        });
+        head.appendChild(title);
+        head.appendChild(closeBtn);
+
+        var body = document.createElement("div");
+        body.className = "alert-body";
+        var lines = [
+          "Decision: " + String(ev.decision),
+          "Detection Signals: " + (Array.isArray(ev.reason_codes) && ev.reason_codes.length ? ev.reason_codes.join(", ") : "N/A")
+        ];
+        if (typeof ev.risk_score === "number") {
+          lines.push("Risk Score: " + ev.risk_score.toFixed(2));
+        }
+        if (typeof ev.pdp_status === "number") {
+          lines.push(isBlock ? ("PDP / HTTP Status: " + ev.pdp_status) : ("PDP Status: " + ev.pdp_status + " (NGINX step-up redirect)"));
+        }
+        for (var i = 0; i < lines.length; i++) {
+          var div = document.createElement("div");
+          div.textContent = lines[i];
+          body.appendChild(div);
+        }
+
+        toast.appendChild(head);
+        toast.appendChild(body);
+        toast.addEventListener("click", function () {
+          activateTab("tab-events");
+          el("tabbtn-events").focus();
+        });
+        stack.appendChild(toast);
+
+        setTimeout(function () {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 6000);
+      }
+
+      function renderDonut(allow, verify, block, timeout) {
+        var total = allow + verify + block + timeout;
+        setText("donut-total", total);
+        var container = el("donut-segments");
+        while (container.firstChild) container.removeChild(container.firstChild);
+        if (total <= 0) return;
+
+        var r = 64;
+        var circ = 2 * Math.PI * r;
+        var parts = [
+          { val: allow, color: "#10b981" },
+          { val: verify, color: "#f59e0b" },
+          { val: block, color: "#ef4444" },
+          { val: timeout, color: "#6366f1" }
+        ];
+        var offset = 0;
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].val <= 0) continue;
+          var segLen = (parts[i].val / total) * circ;
+          var circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", "85");
+          circle.setAttribute("cy", "85");
+          circle.setAttribute("r", String(r));
+          circle.setAttribute("fill", "none");
+          circle.setAttribute("stroke", parts[i].color);
+          circle.setAttribute("stroke-width", "22");
+          circle.setAttribute("stroke-dasharray", segLen.toFixed(2) + " " + circ.toFixed(2));
+          circle.setAttribute("stroke-dashoffset", (-offset).toFixed(2));
+          container.appendChild(circle);
+          offset += segLen;
+        }
+      }
+
+      function renderRules(m) {
+        var rules = [
+          { name: "AUTOMATED_UA", status: "Active", cls: "badge-ok", weight: "+0.50", desc: "Matches known HTTP client or headless automation User-Agent markers.", count: m ? m.rule_automated_ua : null },
+          { name: "ROLLING_GET_BURST_CADENCE (S4)", status: "Active", cls: "badge-ok", weight: "+0.45", desc: "Triggers when >= 6 GET requests occur in 10s at > 2.0 req/s.", count: m ? m.rule_rolling_get_burst : null },
+          { name: "HIGH_REQUEST_CADENCE (POST)", status: "Active", cls: "badge-ok", weight: "+0.35", desc: "Non-GET request rate exceeding 2.0 req/s over session window.", count: m ? m.rule_high_post_cadence : null },
+          { name: "NO_BEHAVIOURAL_TELEMETRY (POST)", status: "Active", cls: "badge-ok", weight: "+0.20", desc: "Non-GET requests >= 3 without valid browser telemetry summary.", count: m ? m.rule_no_telemetry : null },
+          { name: "INSTANT_SUBMISSION", status: "Active", cls: "badge-ok", weight: "+0.30", desc: "Form interaction dwell time under 300ms with >= 1 event.", count: m ? m.rule_instant_submission : null },
+          { name: "TRAP_TRIGGERED (_mw_hp_field)", status: "Shadow-Only", cls: "badge-info", weight: "+0.85 (Shadow-Only)", desc: "Records decoy honeypot interactions without contributing to live blocking.", count: m ? m.trap_shadow_hits : null },
+          { name: "HIGH_4XX_RATIO", status: "Dormant", cls: "badge-muted", weight: "+0.25 (Dormant)", desc: "Defined in risk engine but error_4xx_count is not populated in live traffic.", count: null },
+          { name: "SYNTHETIC_ZERO_VARIANCE_POINTER", status: "Disabled", cls: "badge-muted", weight: "Disabled", desc: "Disabled to preserve fairness for keyboard-only and scroll-only users.", count: null }
+        ];
+        var maxCount = 1;
+        for (var i = 0; i < rules.length; i++) {
+          if (typeof rules[i].count === "number" && rules[i].count > maxCount) maxCount = rules[i].count;
+        }
+        var root = el("detection-rules");
+        while (root.firstChild) root.removeChild(root.firstChild);
+        for (var j = 0; j < rules.length; j++) {
+          var r = rules[j];
+          var item = document.createElement("div");
+          item.className = "rule-item";
+
+          var head = document.createElement("div");
+          head.className = "rule-head";
+
+          var left = document.createElement("span");
+          left.className = "rule-name";
+          left.textContent = r.name;
+
+          var right = document.createElement("span");
+          right.style.display = "inline-flex";
+          right.style.alignItems = "center";
+          right.style.gap = "0.5rem";
+
+          var wt = document.createElement("span");
+          wt.className = "badge badge-muted";
+          wt.textContent = r.weight;
+
+          var st = document.createElement("span");
+          st.className = "badge " + r.cls;
+          st.textContent = r.status;
+
+          var cnt = document.createElement("strong");
+          cnt.className = "mono";
+          cnt.textContent = (typeof r.count === "number") ? String(r.count) : "N/A";
+
+          right.appendChild(wt);
+          right.appendChild(st);
+          right.appendChild(cnt);
+          head.appendChild(left);
+          head.appendChild(right);
+
+          var desc = document.createElement("p");
+          desc.className = "rule-desc";
+          desc.textContent = r.desc;
+
+          var track = document.createElement("div");
+          track.className = "bar-track";
+          var fill = document.createElement("div");
+          fill.className = "bar-fill";
+          var pct = (typeof r.count === "number" && maxCount > 0) ? Math.round((r.count / maxCount) * 100) : 0;
+          fill.style.width = pct + "%";
+          track.appendChild(fill);
+
+          item.appendChild(head);
+          item.appendChild(desc);
+          item.appendChild(track);
+          root.appendChild(item);
+        }
+      }
+
+      function decisionBadgeClass(dec) {
+        if (dec === "ALLOW") return "badge-ok";
+        if (dec === "VERIFY" || dec === "RATE_LIMIT") return "badge-warn";
+        if (dec === "BLOCK" || dec === "ERROR") return "badge-bad";
+        return "badge-info";
+      }
+
+      function renderEvents(events, isHealthy) {
+        var rawList = Array.isArray(events) ? events.slice(-50) : [];
+        if (isHealthy) {
+          if (!initialLoaded) {
+            for (var s = 0; s < rawList.length; s++) {
+              seenEventKeys.add(eventIdentity(rawList[s]));
+            }
+            initialLoaded = true;
+          } else {
+            for (var n = 0; n < rawList.length; n++) {
+              var key = eventIdentity(rawList[n]);
+              if (!seenEventKeys.has(key)) {
+                seenEventKeys.add(key);
+                showSecurityToast(rawList[n]);
+              }
+            }
+          }
+        }
+
+        var list = rawList.slice().reverse();
+        var emptyEl = el("events-empty");
+        var wrapEl = el("events-table-wrap");
+        var tbody = el("events-tbody");
+        while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+        if (list.length === 0) {
+          emptyEl.hidden = false;
+          wrapEl.hidden = true;
+          return;
+        }
+        emptyEl.hidden = true;
+        wrapEl.hidden = false;
+
+        for (var i = 0; i < list.length; i++) {
+          var ev = list[i] || {};
+          var tr = document.createElement("tr");
+
+          var tdId = document.createElement("td");
+          tdId.className = "mono";
+          tdId.textContent = (typeof ev.event_id === "number") ? ("#" + ev.event_id) : "--";
+
+          var tdTs = document.createElement("td");
+          tdTs.className = "mono";
+          tdTs.textContent = String(ev.ts_utc || "--");
+
+          var tdType = document.createElement("td");
+          tdType.className = "mono";
+          tdType.textContent = String(ev.event_type || "--");
+
+          var tdDec = document.createElement("td");
+          var decSpan = document.createElement("span");
+          var decText = String(ev.decision || "--");
+          decSpan.className = "badge " + decisionBadgeClass(decText);
+          decSpan.textContent = decText;
+          tdDec.appendChild(decSpan);
+
+          var tdReasons = document.createElement("td");
+          tdReasons.className = "mono";
+          tdReasons.textContent = Array.isArray(ev.reason_codes) ? ev.reason_codes.join(", ") : "--";
+
+          var tdMethod = document.createElement("td");
+          tdMethod.className = "mono";
+          tdMethod.textContent = String(ev.method || "--");
+
+          var tdMeta = document.createElement("td");
+          tdMeta.className = "mono";
+          var parts = [];
+          if (typeof ev.risk_score === "number") parts.push(ev.risk_score.toFixed(2));
+          if (typeof ev.pdp_status === "number") parts.push("PDP " + ev.pdp_status);
+          tdMeta.textContent = parts.length ? parts.join(" / ") : "--";
+
+          tr.appendChild(tdId);
+          tr.appendChild(tdTs);
+          tr.appendChild(tdType);
+          tr.appendChild(tdDec);
+          tr.appendChild(tdReasons);
+          tr.appendChild(tdMethod);
+          tr.appendChild(tdMeta);
+          tbody.appendChild(tr);
+        }
+      }
+
+      function renderSummary(data) {
+        var ok = Boolean(data && data.status === "ok" && data.metrics);
+        var m = ok ? data.metrics : null;
+
+        el("degraded-banner").hidden = ok;
+        setBadge(el("conn-badge"), ok ? "badge-ok" : "badge-warn", ok ? "Status: Connected" : "Status: Degraded");
+        setText("last-updated", "Updated: " + new Date().toISOString().slice(11, 19) + " UTC");
+
+        setText("m-requests-total", m ? m.requests_total : "--");
+        setText("m-block-count", m ? m.block_count : "--");
+        setText("m-challenge-served", m ? m.challenge_served : "--");
+        setText("m-challenge-verified", m ? m.challenge_verified : "--");
+        setText("m-challenge-failed", m ? m.challenge_failed : "--");
+        setText("m-challenge-rate-limited", m ? m.challenge_rate_limited : "--");
+        setText("m-active-sessions", m ? m.active_sessions : "--");
+        setText("m-system-status", ok ? "OK" : "DEGRADED");
+
+        setText("d-allow", m ? m.allow_count : "--");
+        setText("d-verify", m ? m.verify_count : "--");
+        setText("d-block", m ? m.block_count : "--");
+        setText("d-timeout", m ? m.evaluate_timeouts : "--");
+        renderDonut(
+          m ? m.allow_count : 0,
+          m ? m.verify_count : 0,
+          m ? m.block_count : 0,
+          m ? m.evaluate_timeouts : 0
+        );
+
+        renderRules(m);
+
+        setText("c-served", m ? m.challenge_served : "--");
+        setText("c-verified", m ? m.challenge_verified : "--");
+        setText("c-failed", m ? m.challenge_failed : "--");
+        setText("c-expired", m ? m.challenge_expired : "--");
+        setText("c-replay", m ? m.challenge_replay_rejected : "--");
+        setText("c-ratelimit", m ? m.challenge_rate_limited : "--");
+
+        var pdpOk = Boolean(data && data.pdp_health === "ok");
+        var ssrOk = Boolean(data && data.ssr_health === "ok");
+        setBadge(el("h-pdp"), pdpOk ? "badge-ok" : "badge-bad", pdpOk ? "Healthy" : "Degraded / Unreachable");
+        setBadge(el("h-ssr"), ssrOk ? "badge-ok" : "badge-bad", ssrOk ? "Healthy" : "Degraded");
+        setBadge(
+          el("h-telemetry"),
+          ok ? "badge-ok" : "badge-warn",
+          ok ? ("Active (" + m.telemetry_accepted + " ok / " + m.telemetry_rejected + " rej)") : "Unavailable"
+        );
+        var pStatus = (data && typeof data.persistence_status === "string") ? data.persistence_status : "degraded";
+        if (pStatus === "healthy") {
+          setBadge(el("h-persistence"), "badge-ok", "Persistence: Healthy");
+        } else if (pStatus === "disabled") {
+          setBadge(el("h-persistence"), "badge-muted", "Persistence: Disabled");
+        } else {
+          setBadge(el("h-persistence"), "badge-warn", "Persistence: Degraded");
+        }
+
+        renderEvents(ok ? data.events : [], ok);
+      }
+
+      function pollOnce() {
+        if (paused || inFlight) return;
+        inFlight = true;
+        fetch("/api/dashboard/summary", { method: "GET", credentials: "same-origin" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) { renderSummary(data); })
+          .catch(function () {
+            renderSummary({ status: "degraded", pdp_health: "unreachable", ssr_health: "ok", persistence_status: "degraded", metrics: null, events: [] });
+          })
+          .finally(function () { inFlight = false; });
+      }
+
+      // Confirmation modal & destructive POST actions
+      var pendingAction = null;
+
+      function openConfirm(title, desc, onConfirm) {
+        setText("modal-title", title);
+        setText("modal-desc", desc);
+        pendingAction = onConfirm;
+        el("confirm-modal").hidden = false;
+        el("modal-cancel").focus();
+      }
+
+      function closeConfirm() {
+        el("confirm-modal").hidden = true;
+        pendingAction = null;
+      }
+
+      function showActionMessage(msg) {
+        var box = el("action-feedback");
+        box.textContent = msg;
+        box.hidden = false;
+      }
+
+      function executeDashboardPost(url, successMsg) {
+        if (actionInFlight) return;
+        actionInFlight = true;
+        el("btn-clear-events").disabled = true;
+        el("btn-reset-stats").disabled = true;
+        var meta = document.querySelector('meta[name="csrf-token"]');
+        var csrf = meta ? meta.getAttribute("content") : "";
+        fetch(url, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "X-Dashboard-CSRF": csrf || "" }
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            showActionMessage(successMsg);
+            pollOnce();
+          })
+          .catch(function () {
+            showActionMessage("Operation failed: persistence or authorization unavailable.");
+          })
+          .finally(function () {
+            actionInFlight = false;
+            el("btn-clear-events").disabled = false;
+            el("btn-reset-stats").disabled = false;
+          });
+      }
+
+      el("modal-cancel").addEventListener("click", closeConfirm);
+      el("modal-confirm").addEventListener("click", function () {
+        var fn = pendingAction;
+        closeConfirm();
+        if (typeof fn === "function") fn();
+      });
+
+      el("btn-clear-events").addEventListener("click", function () {
+        openConfirm(
+          "Clear Recent Security Events?",
+          "This deletes persisted recent security events from SQLite while preserving all aggregate counters, active sessions, and security rules.",
+          function () { executeDashboardPost("/api/dashboard/events/clear", "Recent security events cleared."); }
+        );
+      });
+
+      el("btn-reset-stats").addEventListener("click", function () {
+        openConfirm(
+          "Reset Dashboard Statistics?",
+          "This atomically resets all aggregate dashboard counters and clears recent security events. Active sessions, system health, and security configurations are preserved.",
+          function () { executeDashboardPost("/api/dashboard/reset", "Dashboard statistics and recent events reset."); }
+        );
+      });
+
+      var toggleBtn = el("toggle-refresh");
+      toggleBtn.addEventListener("click", function () {
+        paused = !paused;
+        toggleBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+        toggleBtn.textContent = paused ? "Resume Refresh" : "Pause Refresh";
+      });
+
+      try {
+        var initialRaw = el("initial-summary").textContent || "{}";
+        renderSummary(JSON.parse(initialRaw));
+      } catch (_e) {
+        renderSummary({ status: "degraded", pdp_health: "unreachable", ssr_health: "ok", persistence_status: "degraded", metrics: null, events: [] });
+      }
+
+      setInterval(pollOnce, POLL_MS);
+    })();
+  </script>
+</body>
+</html>
