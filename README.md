@@ -1,660 +1,348 @@
-\# Privacy-Aware Adaptive Middleware for Automated Web Interaction Detection
+# Privacy-Aware Automated Web Interaction Detection
 
+**A Privacy-Aware Adaptive Middleware for Detecting and Managing Automated Web Interactions**
 
+An adaptive middleware system that identifies potentially automated web interactions through passive behavioural analysis and HTTP request patterns. It applies risk-based decisions to allow legitimate traffic, request verification when necessary, and block interactions that violate configured automation-risk policies.
 
-A privacy-aware middleware system designed to detect and manage potentially automated web interactions using behavioural signals, request patterns, and adaptive risk-based decision-making.
+---
 
+## Overview
 
+Traditional bot detection systems often rely on intrusive browser fingerprinting, persistent tracking, or interactive CAPTCHA challenges.
 
-The system aims to reduce unwanted automated interactions while minimizing unnecessary friction for legitimate users and respecting user privacy.
+This project explores an alternative approach using passive behavioural signals and request-level analysis to evaluate automation risk while minimizing unnecessary user friction and data collection.
 
+The system operates as middleware between clients and web applications, combining multiple detection signals into a risk score. Based on the score, each request receives one of three policy decisions:
 
+- **ALLOW** – Request is permitted.
+- **VERIFY** – Additional verification is required.
+- **BLOCK** – Request is denied according to the configured risk policy.
 
-\## 1. Overview
+The system identifies suspicious automation patterns; a risk-based decision does not necessarily establish that a client is definitively a bot.
 
+## Key Features
 
+- Passive behavioural analysis using JavaScript telemetry.
+- HTTP request-pattern and cadence analysis.
+- Weighted, multi-signal automation-risk scoring.
+- Three-level ALLOW / VERIFY / BLOCK policy enforcement.
+- NGINX-based reverse proxy and request enforcement.
+- FastAPI-based Policy Decision Point (PDP).
+- Flask-based application and monitoring dashboard.
+- HMAC-based session identification.
+- Privacy-conscious telemetry collection.
+- Honeypot-based automation signal detection.
+- Request and verification rate limiting.
+- SQLite-based metrics persistence.
+- Configurable failure handling and timeouts.
+- Docker-based deployment.
 
-Traditional bot detection systems often depend on intrusive tracking, browser fingerprinting, or interactive CAPTCHA challenges.
+## System Architecture
 
+The architecture follows the **Policy Enforcement Point (PEP) and Policy Decision Point (PDP)** model.
 
+```text
+                 CLIENT / BROWSER
+                        |
+                        v
+               +----------------+
+               |      NGINX     |
+               |      PEP       |
+               +----------------+
+                        |
+              Request Evaluation
+                        |
+                        v
+               +----------------+
+               |     FastAPI    |
+               |      PDP       |
+               +----------------+
+                        |
+                 Risk Evaluation
+                        |
+                        v
+               +----------------+
+               | Policy Decision|
+               +----------------+
+                  /     |     \
+                 /      |      \
+             ALLOW    VERIFY   BLOCK
+                |       |       |
+                v       v       v
+             Forward  Challenge Deny
+             Request  Flow      Request
 
-This project explores an alternative approach using passive behavioural analysis and request-level signals to evaluate automation risk.
+                        |
+                        v
+               +----------------+
+               |   Flask App    |
+               |   Dashboard    |
+               +----------------+
+                        |
+                        v
+               +----------------+
+               |     SQLite     |
+               | Metrics Store  |
+               +----------------+
+```
 
-
-
-The middleware operates between clients and web applications, analysing interaction patterns and assigning a risk score to incoming requests.
-
-
-
-Based on the calculated risk, requests are handled through three possible decisions:
-
-
-
-\- \*\*ALLOW:\*\* Request proceeds normally.
-
-\- \*\*VERIFY:\*\* Additional verification is required.
-
-\- \*\*BLOCK:\*\* Request is denied according to the configured automation-risk policy.
-
-
-
-Importantly, the system identifies potentially automated behaviour rather than claiming that every flagged interaction is definitively a bot.
-
-
-
-\## 2. Objectives
-
-
-
-\- Detect potentially automated web interactions using passive signals.
-
-\- Minimize unnecessary CAPTCHA challenges.
-
-\- Implement adaptive, risk-based request handling.
-
-\- Preserve user privacy by avoiding unnecessary collection of identifiable behavioural data.
-
-\- Support legitimate users without relying on intrusive tracking.
-
-\- Provide monitoring, metrics, and event visibility through a dashboard.
-
-
-
-\## 3. System Architecture
-
-
-
-The project follows a Policy Enforcement Point (PEP) and Policy Decision Point (PDP) architecture.
-
-
-
-\### Architecture Components
-
-
+### Architecture Components
 
 | Component | Technology | Responsibility |
-
 |---|---|---|
-
-| Reverse Proxy / PEP | NGINX | Intercepts requests and enforces decisions |
-
-| Decision Engine / PDP | FastAPI | Evaluates request risk and returns decisions |
-
+| Policy Enforcement Point | NGINX | Intercepts requests and enforces PDP decisions |
+| Policy Decision Point | FastAPI | Evaluates risk and determines request policy |
 | Web Application | Flask | Provides the application and monitoring dashboard |
+| Behaviour Collector | JavaScript | Collects aggregated behavioural indicators |
+| Metrics Storage | SQLite | Persists monitoring metrics and events |
+| Containerization | Docker Compose | Runs the application services |
 
-| Behaviour Collector | JavaScript | Collects privacy-conscious behavioural signals |
+## Detection Methodology
 
-| Storage | SQLite | Persists metrics and monitoring data |
+The detection engine combines HTTP-level signals and behavioural indicators rather than depending on a single characteristic.
 
-| Deployment | Docker | Runs the system as containerized services |
+### 1. Request-Based Signals
 
+| Detection Signal | Description | Risk Weight |
+|---|---|---:|
+| `AUTOMATED_UA` | Recognized automated User-Agent patterns | +0.50 |
+| `ROLLING_GET_BURST_CADENCE` | Repeated GET requests within a short time window | +0.45 |
+| `HIGH_REQUEST_CADENCE` | Unusually high request frequency | +0.35 |
+| `NO_BEHAVIOURAL_TELEMETRY` | Missing expected telemetry for applicable requests | +0.20 |
+| `INSTANT_SUBMISSION` | Form submission below the configured time threshold | +0.30 |
+| `HIGH_4XX_RATIO` | Elevated HTTP 4xx response ratio | +0.25 |
+| `TRAP_TRIGGERED` | Honeypot interaction detected | +0.85 |
+| `VERIFIED_DISCOUNT` | Risk reduction following successful verification | -0.35 |
 
+These weights represent configured policy values and are not universal measures of automation.
 
-\### Request Flow
+### 2. Behavioural Telemetry
 
+The JavaScript collector extracts aggregated behavioural indicators.
 
-
-1\. A client sends a request to the web application.
-
-2\. NGINX intercepts the incoming request.
-
-3\. Relevant request information and available behavioural signals are forwarded for evaluation.
-
-4\. FastAPI calculates the automation risk score.
-
-5\. The PDP returns an ALLOW, VERIFY, or BLOCK decision.
-
-6\. NGINX enforces the returned policy.
-
-7\. Metrics and events are made available through the monitoring dashboard.
-
-
-
-\## 4. Detection Methodology
-
-
-
-The system combines multiple signals instead of depending on a single detection technique.
-
-
-
-\### Request-Based Signals
-
-
-
-\- Automated User-Agent patterns.
-
-\- High request frequency.
-
-\- Repeated GET request bursts.
-
-\- Unusually fast form submissions.
-
-\- Missing behavioural telemetry where expected.
-
-\- High HTTP error ratios.
-
-
-
-\### Behavioural Signals
-
-
-
-The JavaScript collector extracts aggregated behavioural indicators:
-
-
-
-| Signal | Description |
-
+| Metric | Description |
 |---|---|
+| `vel_var` | Pointer velocity variation |
+| `curv_ent` | Pointer curvature entropy |
+| `pause_ratio` | Interaction pause ratio |
+| `scroll_cadence` | Scroll interaction cadence |
+| `key_int_var` | Keyboard inter-key interval variation |
+| `evt_count` | Behavioural event count |
+| `dwell_ms` | Page dwell duration |
 
-| `vel\_var` | Pointer velocity variation |
+The system uses derived behavioural indicators rather than retaining raw pointer-coordinate streams as metrics.
 
-| `curv\_ent` | Pointer curvature entropy |
+### 3. Risk-Based Decision Engine
 
-| `pause\_ratio` | Ratio of pauses during interaction |
+The PDP calculates a bounded risk score between 0 and 1.
 
-| `scroll\_cadence` | Scroll interaction cadence |
-
-| `key\_int\_var` | Keyboard inter-key interval variation |
-
-| `evt\_count` | Behavioural event count |
-
-| `dwell\_ms` | Time spent on the page |
-
-
-
-Raw pointer coordinates and individual event timestamps are not retained as behavioural metrics.
-
-
-
-\## 5. Risk Scoring
-
-
-
-The PDP uses weighted detection signals to calculate an automation-risk score.
-
-
-
-\### Example Detection Weights
-
-
-
-| Detection Signal | Risk Weight |
-
-|---|---:|
-
-| Automated User-Agent | +0.50 |
-
-| Rolling GET Burst Cadence | +0.45 |
-
-| High Request Cadence | +0.35 |
-
-| Missing Behavioural Telemetry | +0.20 |
-
-| Instant Submission | +0.30 |
-
-| High HTTP 4xx Ratio | +0.25 |
-
-| Trap Triggered | +0.85 |
-
-| Verified User Discount | -0.35 |
-
-
-
-The score is bounded between 0 and 1.
-
-
-
-\### Decision Thresholds
-
-
-
-| Risk Score | Decision | HTTP Behaviour |
-
+| Risk Score | Decision | Enforcement |
 |---|---|---|
+| `< 0.45` | ALLOW | Request proceeds |
+| `0.45 – < 0.80` | VERIFY | Verification required |
+| `>= 0.80` | BLOCK | HTTP 403 |
+
+For browser-based verification, the middleware can redirect clients to the configured verification flow.
+
+## Privacy-Preserving Design
+
+Privacy is a core design consideration throughout the middleware.
+
+Implemented measures include:
+
+- No retention of raw pointer coordinates as behavioural metrics.
+- No raw IP addresses or User-Agent values in aggregate metrics.
+- HMAC-based session identification.
+- Daily-salted client hashing.
+- Aggregated behavioural measurements.
+- Bounded recent-event retention.
+- No cursor perturbation.
+- No dependency on image or audio CAPTCHA challenges.
+- No proof-of-work challenge mechanism.
+
+**Design principle:**
 
-| Below 0.45 | ALLOW | Normal request handling |
+> Absence of expected behavioural evidence is not, by itself, evidence of automation.
 
-| 0.45 to below 0.80 | VERIFY | Verification required |
+Missing behavioural signals are considered within the broader configured risk policy rather than treated as definitive proof of automated activity.
 
-| 0.80 and above | BLOCK | HTTP 403 |
+## Security and Resilience
 
+The middleware incorporates multiple safeguards:
 
+- Session-based request limits.
+- Verification attempt limits.
+- New-session creation limits.
+- Verification dispatch limits.
+- Atomic session-token rotation.
+- Hidden honeypot field detection.
+- Configurable PDP evaluation timeout.
+- HMAC-protected session mechanisms.
+- Token-protected metrics access.
 
-For browser-based verification, NGINX can redirect the client to the configured verification flow.
+### Failure Handling
 
+Different request types use different failure policies:
 
+| Request Type | PDP Unavailable Behaviour |
+|---|---|
+| Ordinary GET requests | Fail-open |
+| Sensitive POST/login requests | Fail-closed |
 
-These thresholds and weights are configurable policy choices rather than universal indicators of automation.
+This approach balances application availability with protection of sensitive operations.
 
+## Monitoring Dashboard
 
+The Flask dashboard provides visibility into middleware decisions and operational activity.
 
-\## 6. Privacy-Preserving Design
+It includes:
 
+- Total request count.
+- ALLOW / VERIFY / BLOCK distribution.
+- Verification activity.
+- Successful and failed verification attempts.
+- Rate-limited requests.
+- Honeypot activity.
+- Recent security events.
+- Active-session estimates.
+- Metrics persistence health.
 
+SQLite provides persistent storage for monitoring metrics, with explicit persistence health states.
 
-Privacy is a central design consideration.
+## Technology Stack
 
+| Category | Technologies |
+|---|---|
+| Programming Language | Python, JavaScript |
+| Backend Frameworks | FastAPI, Flask |
+| Reverse Proxy | NGINX |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite |
+| Containerization | Docker, Docker Compose |
+| Testing | Pytest, Playwright |
+| Version Control | Git, GitHub |
 
+## Project Structure
 
-The system incorporates the following measures:
+```text
+automated-web-interaction-detection/
+│
+├── nginx/
+│   └── NGINX PEP configuration
+│
+├── pdp/
+│   └── FastAPI decision engine
+│
+├── ssr-app/
+│   └── Flask application and dashboard
+│
+├── tests/
+│   └── Automated test cases
+│
+├── docker-compose.yml
+│
+└── README.md
+```
 
+*The directory descriptions are conceptual; refer to the repository for the complete implementation structure.*
 
+## Installation and Setup
 
-\- No storage of raw pointer coordinates.
+### Prerequisites
 
-\- No storage of raw behavioural event timestamps as metrics.
+- Git
+- Docker
+- Docker Compose
 
-\- No unnecessary storage of raw IP addresses or User-Agent values in metrics.
+### 1. Clone the Repository
 
-\- HMAC-based session identification.
+```bash
+git clone https://github.com/Tharu21s/automated-web-interaction-detection.git
+```
 
-\- Daily-salted client hashing.
+### 2. Navigate to the Project
 
-\- Aggregated behavioural measurements.
+```bash
+cd automated-web-interaction-detection
+```
 
-\- Limited event retention.
+### 3. Configure Environment Variables
 
-\- No cursor perturbation.
+Refer to:
 
-\- No proof-of-work challenges.
+```text
+pdp/.env.example
+```
 
-\- No image or audio CAPTCHA dependency.
+Create the required local environment configuration and replace placeholder secrets with securely generated values.
 
+Do not commit real credentials or secret tokens.
 
+### 4. Build and Start Services
 
-The system follows a privacy-conscious approach to detecting potentially automated interactions while reducing unnecessary collection of personal information.
+```bash
+docker compose up --build
+```
 
+### 5. Access the Services
 
+| Service | Local Address |
+|---|---|
+| NGINX PEP | http://localhost:8080 |
+| FastAPI PDP | http://localhost:8000 |
+| Flask Dashboard | http://localhost:5000 |
 
-\## 7. Verification and Protection Mechanisms
+Actual routes and availability depend on the application configuration.
 
+## Testing and Validation
 
-
-The middleware incorporates several protection mechanisms:
-
-
-
-\- Request rate limiting.
-
-\- Verification attempt limits.
-
-\- Session-based challenge limits.
-
-\- Atomic session token rotation.
-
-\- Hidden honeypot field detection.
-
-\- Configurable PDP timeout handling.
-
-\- Different failure policies for safe and sensitive requests.
-
-
-
-\### Failure Handling
-
-
-
-The system uses different fallback behaviours depending on request type.
-
-
-
-\- Ordinary GET requests can fail open if the PDP becomes unavailable.
-
-\- Sensitive operations such as POST/login requests can fail closed.
-
-
-
-This helps balance application availability with security requirements.
-
-
-
-\## 8. Monitoring Dashboard
-
-
-
-The Flask dashboard provides visibility into middleware activity.
-
-
-
-It supports monitoring of:
-
-
-
-\- Total requests.
-
-\- ALLOW, VERIFY, and BLOCK decisions.
-
-\- Verification activity.
-
-\- Failed verification attempts.
-
-\- Rate-limited requests.
-
-\- Honeypot activity.
-
-\- Recent security events.
-
-\- Persistence health.
-
-\- Active session estimates.
-
-
-
-Metrics persistence is implemented using SQLite.
-
-
-
-The system also supports a degraded or disabled persistence state rather than silently assuming that metrics are always being stored successfully.
-
-
-
-\## 9. Technology Stack
-
-
-
-\*\*Backend\*\*
-
-\- Python
-
-\- FastAPI
-
-\- Flask
-
-
-
-\*\*Frontend\*\*
-
-\- HTML
-
-\- CSS
-
-\- JavaScript
-
-
-
-\*\*Infrastructure\*\*
-
-\- NGINX
-
-\- Docker
-
-\- Docker Compose
-
-
-
-\*\*Database\*\*
-
-\- SQLite
-
-
-
-\*\*Testing\*\*
-
-\- Pytest
-
-\- Playwright
-
-
-
-\## 10. Testing and Validation
-
-
-
-The project has undergone multiple rounds of implementation testing and validation.
-
-
+The project has undergone multiple rounds of automated testing and scenario-based validation.
 
 Selected recorded results:
 
-
-
-| Validation Stage | Result |
-
+| Validation Area | Result |
 |---|---:|
-
 | Initial validation suite | 57 tests passed |
-
 | Dashboard route validation | 90 tests passed |
-
 | Persistence and middleware validation | 98 tests passed |
-
 | Additional pilot scenarios | 3 passed |
 
+Validation scenarios include:
 
+- Legitimate browser interactions.
+- Automated request patterns.
+- Risk-score evaluation.
+- ALLOW / VERIFY / BLOCK enforcement.
+- Verification workflows.
+- Honeypot detection.
+- Request rate limiting.
+- PDP timeout and failure handling.
+- SQLite persistence and recovery.
 
-The project also includes browser-based testing and scenario-driven validation covering:
+These are recorded development-stage test results and do not represent production-scale certification.
 
+## Future Enhancements
 
+Potential areas for further development:
 
-\- Legitimate browsing.
+- Redis-backed distributed session management.
+- Extended SPA and REST API integration.
+- Larger-scale automation benchmarking.
+- Further accessibility and fairness evaluation.
+- Improved adaptive risk calibration.
+- Expanded monitoring and analytics.
+- Extended performance testing.
 
-\- Automated request patterns.
+## Project Information
 
-\- Verification workflows.
+**Project:** Privacy-Aware Adaptive Middleware for Automated Web Interaction Detection
 
-\- Blocking behaviour.
+**Author:** Tharun S
 
-\- Honeypot detection.
+**GitHub:** [Tharu21s](https://github.com/Tharu21s)
 
-\- Rate limiting.
+**Repository:** [automated-web-interaction-detection](https://github.com/Tharu21s/automated-web-interaction-detection)
 
-\- PDP failure handling.
+---
 
-\- Metrics persistence and recovery.
-
-
-
-These results represent recorded development-stage test runs, not a claim of production-scale validation.
-
-
-
-\## 11. Project Structure
-
-
-
-The repository is organized around the following primary components:
-
-
-
-```text
-
-automated-web-interaction-detection/
-
-│
-
-├── nginx/
-
-│   └── Reverse proxy and enforcement configuration
-
-│
-
-├── pdp/
-
-│   └── FastAPI decision engine
-
-│
-
-├── ssr-app/
-
-│   └── Flask application and dashboard
-
-│
-
-├── tests/
-
-│   └── Automated validation tests
-
-│
-
-├── docker-compose.yml
-
-│
-
-└── README.md
-
-```
-
-
-
-Refer to the individual directories for implementation details.
-
-
-
-\## 12. Running the Project
-
-
-
-\### Prerequisites
-
-
-
-\- Docker
-
-\- Docker Compose
-
-\- Git
-
-
-
-\### Clone the Repository
-
-
-
-```bash
-
-git clone https://github.com/Tharu21s/automated-web-interaction-detection.git
-
-```
-
-
-
-```bash
-
-cd automated-web-interaction-detection
-
-```
-
-
-
-\### Configure Environment
-
-
-
-Refer to the environment template:
-
-
-
-```text
-
-pdp/.env.example
-
-```
-
-
-
-Create your local environment configuration and replace placeholder secrets with securely generated values.
-
-
-
-Do not commit actual secrets.
-
-
-
-\### Start the Application
-
-
-
-```bash
-
-docker compose up --build
-
-```
-
-
-
-The configured services include:
-
-
-
-| Service | Address |
-
-|---|---|
-
-| NGINX PEP | http://localhost:8080 |
-
-| FastAPI PDP | http://localhost:8000 |
-
-| Flask Dashboard | http://localhost:5000 |
-
-
-
-Actual availability depends on the configured Docker services and application health.
-
-
-
-\## 13. Future Improvements
-
-
-
-Potential future enhancements include:
-
-
-
-\- Redis-backed distributed session management.
-
-\- Extended SPA and REST API integration.
-
-\- Larger-scale legitimate-user and automation benchmarking.
-
-\- Further accessibility and fairness evaluation.
-
-\- Improved adaptive risk calibration.
-
-\- Extended monitoring and reporting.
-
-
-
-\## 14. Research and Design Considerations
-
-
-
-The project explores privacy-aware automation detection through passive behavioural analysis.
-
-
-
-An important design principle is:
-
-
-
-\*\*Absence of expected behavioural evidence is not, by itself, evidence of automation.\*\*
-
-
-
-The system therefore considers multiple signals and configurable policies rather than treating a single missing signal as definitive proof of automated activity.
-
-
-
-\## 15. Author
-
-
-
-\*\*Tharun S\*\*
-
-
-
-GitHub: https://github.com/Tharu21s
-
-
-
-Project Repository: https://github.com/Tharu21s/automated-web-interaction-detection
-
-
-
-\---
-
-
-
-\*This project is developed as an academic final-year project exploring privacy-aware detection and mitigation of automated web interactions.\*
-
+*An academic final-year project exploring privacy-aware detection and risk-based mitigation of automated web interactions.*
